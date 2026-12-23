@@ -432,12 +432,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:0.5
       <div class="field"><label>Date</label><input type="date" id="date" class="soft-input"/></div>
       <div class="field">
         <label>Account</label>
-        <select id="account" class="soft-input">
-          <option value="">Select account...</option>
-          <option>Chase Checking</option><option>Chase Savings</option><option>Capital One HYSA</option>
-          <option>Discover CC</option><option>SchoolsFirst Checking</option>
-          <option>Venmo</option><option>Apple Cash</option>
-        </select>
+        <select id="account" class="soft-input"><option>Chase Checking</option><option>Discover CC</option><option>Capital One HYSA</option><option>Chase Savings</option><option>Venmo</option><option>Apple Cash</option><option>SchoolsFirst Checking</option></select>
       </div>
       <div class="field"><label>Transaction</label><input type="text" id="transaction" class="soft-input" placeholder="e.g. Uber, Target, Costco" autocomplete="off"/></div>
       <div class="field"><label>Note</label><textarea id="note" class="soft-input" placeholder="Optional description..."></textarea></div>
@@ -509,11 +504,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:0.5
       <div class="field"><label>Date</label><input type="date" id="editDate" class="soft-input"/></div>
       <div class="field">
         <label>Account</label>
-        <select id="editAccount" class="soft-input">
-          <option>Chase Checking</option><option>Chase Savings</option><option>Capital One HYSA</option>
-          <option>Discover CC</option><option>SchoolsFirst Checking</option>
-          <option>Venmo</option><option>Apple Cash</option>
-        </select>
+        <select id="editAccount" class="soft-input"><option>Chase Checking</option><option>Discover CC</option><option>Capital One HYSA</option><option>Chase Savings</option><option>Venmo</option><option>Apple Cash</option><option>SchoolsFirst Checking</option></select>
       </div>
       <div class="field"><label>Transaction</label><input type="text" id="editTransaction" class="soft-input" autocomplete="off"/></div>
       <div class="field"><label>Note</label><textarea id="editNote" class="soft-input"></textarea></div>
@@ -1054,8 +1045,8 @@ function openTxSheet(idx){
 }
 
 function openEditFromSheet(){
-  closeTxSheet();
   editingIdx=selectedTxIdx;
+  document.getElementById('txActionModal').classList.remove('open');
   const tx=cachedData.transactions[editingIdx];
   document.getElementById('editDate').value=toInputDate(tx.date);
   document.getElementById('editAccount').value=tx.account||'Checking';
@@ -1234,7 +1225,7 @@ if(!document.getElementById('confettiStyle')){
 // NET WORTH (Insights)
 function renderNetWorth(data){
   let nw=0;
-  (data.currentBalances||[]).forEach(a=>{
+  [...(data.currentBalances||[])].sort((a,b)=>{const p=['Chase Checking', 'Discover CC', 'Capital One HYSA'];const ia=p.indexOf(a.account),ib=p.indexOf(b.account);return (ia<0?99:ia)-(ib<0?99:ib);}).forEach(a=>{
     const v=getVal(a.balance);
     if(a.account==='Discover CC')nw-=Math.abs(v);
     else nw+=v;
